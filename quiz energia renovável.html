@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Energias Renováveis | My Future Path</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#090014,#140028,#1c0038,#25004d);
+  color:white;
+  overflow-x:hidden;
+}
+
+header{
+  height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.85)),
+  url('https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1600&auto=format&fit=crop')
+  center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero{
+  max-width:850px;
+  animation:fade 1.5s ease;
+}
+
+.hero h1{
+  font-size:70px;
+  margin-bottom:20px;
+  color:#bb86fc;
+  text-shadow:0 0 20px #8a2be2;
+}
+
+.hero p{
+  font-size:22px;
+  line-height:1.7;
+  color:#ddd;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(90deg,#7b2cff,#00bfff);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 20px rgba(123,44,255,0.5);
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px #00bfff;
+}
+
+section{
+  padding:80px 10%;
+}
+
+.title{
+  font-size:42px;
+  margin-bottom:40px;
+  text-align:center;
+  color:#bb86fc;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:25px;
+  overflow:hidden;
+  transition:0.5s;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 0 30px rgba(138,43,226,0.7);
+}
+
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card h3{
+  color:#00bfff;
+  margin-bottom:15px;
+  font-size:24px;
+}
+
+.card p{
+  color:#ddd;
+  line-height:1.6;
+}
+
+.quiz{
+  background:rgba(255,255,255,0.06);
+  border-radius:25px;
+  padding:40px;
+  margin-top:50px;
+  box-shadow:0 0 20px rgba(138,43,226,0.4);
+}
+
+.question{
+  margin-bottom:30px;
+}
+
+.question h3{
+  margin-bottom:15px;
+  color:#00bfff;
+}
+
+.question label{
+  display:block;
+  margin:10px 0;
+  cursor:pointer;
+  color:#ddd;
+}
+
+#resultado{
+  margin-top:30px;
+  font-size:24px;
+  color:#bb86fc;
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  background:#07000f;
+  color:#aaa;
+  margin-top:60px;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOTÃO CORRIGIDO: agora dentro do body -->
+<a href="engenheiro-energia.html">
+  <button class="btn info">MyFuture Path</button>
+</a>
+
+<header>
+<div class="hero">
+
+<h1>Energias Renováveis</h1>
+
+<p>
+Profissionais de Energias Renováveis trabalham com fontes limpas
+como solar, eólica e biomassa, desenvolvendo soluções sustentáveis
+para o futuro do planeta.
+</p>
+
+<button class="btn"
+onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+  Fazer Quiz
+</button>
+
+</div>
+</header>
+
+<section>
+<h2 class="title">Áreas de Atuação</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1200&auto=format&fit=crop" alt="Energia Solar">
+<div class="card-content">
+<h3>Energia Solar</h3>
+<p>Projetos e sistemas de captação de energia solar para residências e indústrias.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=1200&auto=format&fit=crop" alt="Energia Eólica">
+<div class="card-content">
+<h3>Energia Eólica</h3>
+<p>Desenvolvimento de turbinas eólicas para geração de energia limpa.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1200&auto=format&fit=crop" alt="Sustentabilidade">
+<div class="card-content">
+<h3>Sustentabilidade Ambiental</h3>
+<p>Projetos que reduzem impactos ambientais e incentivam o uso de energia renovável.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="quiz">
+<h2 class="title">Quiz Interativo</h2>
+
+<div class="quiz">
+
+<div class="question">
+<h3>1. Você se preocupa com o meio ambiente?</h3>
+<label><input type="radio" name="q1" value="1"> Sim</label>
+<label><input type="radio" name="q1" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>2. Você gosta de ciência e tecnologia?</h3>
+<label><input type="radio" name="q2" value="1"> Sim</label>
+<label><input type="radio" name="q2" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>3. Você gostaria de trabalhar com energia solar ou eólica?</h3>
+<label><input type="radio" name="q3" value="1"> Sim</label>
+<label><input type="radio" name="q3" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>4. Você gosta de resolver problemas ambientais?</h3>
+<label><input type="radio" name="q4" value="1"> Sim</label>
+<label><input type="radio" name="q4" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>5. Você gostaria de contribuir para um futuro sustentável?</h3>
+<label><input type="radio" name="q5" value="1"> Sim</label>
+<label><input type="radio" name="q5" value="0"> Não</label>
+</div>
+
+<button class="btn" onclick="resultadoQuiz()">
+  Ver Resultado
+</button>
+
+<div id="resultado"></div>
+
+</div>
+</section>
+
+<footer>
+© 2026 My Future Path • Energias Renováveis
+</footer>
+
+<script>
+function resultadoQuiz(){
+  let total = 0;
+  for(let i=1;i<=5;i++){
+    let r = document.querySelector('input[name="q'+i+'"]:checked');
+    if(r) total += Number(r.value);
+  }
+  let res = document.getElementById("resultado");
+  if(total>=4){
+    res.innerHTML = "⚡🌎 Você tem grande perfil para Energias Renováveis!";
+  }else if(total>=2){
+    res.innerHTML = "✨ Você possui características importantes para atuar com sustentabilidade!";
+  }else{
+    res.innerHTML = "🌙 Talvez outra profissão combine mais com você.";
+  }
+}
+</script>
+
+</body>
+</html>

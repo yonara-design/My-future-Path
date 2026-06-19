@@ -1,0 +1,331 @@
+<<```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enfermagem | My Future Path</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#050816,#12002b,#240046,#3c096c);
+  color:white;
+}
+
+header{
+  height:100vh;
+  background:
+  linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+  url('https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1600&auto=format&fit=crop')
+  center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero{
+  max-width:850px;
+}
+
+.hero h1{
+  font-size:70px;
+  color:#00e5ff;
+  margin-bottom:20px;
+  text-shadow:
+  0 0 10px #00e5ff,
+  0 0 20px #00e5ff,
+  0 0 40px #8a2be2;
+}
+
+.hero p{
+  font-size:22px;
+  color:#e0e0e0;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.btn{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(90deg,#00e5ff,#8a2be2);
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:
+  0 0 20px #00e5ff,
+  0 0 40px #8a2be2;
+}
+
+section{
+  padding:80px 10%;
+}
+
+.title{
+  text-align:center;
+  font-size:42px;
+  color:#00e5ff;
+  margin-bottom:40px;
+  text-shadow:0 0 15px #00e5ff;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  border-radius:25px;
+  overflow:hidden;
+  transition:.5s;
+  box-shadow:0 0 20px rgba(0,229,255,.2);
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:
+  0 0 20px #00e5ff,
+  0 0 35px #8a2be2;
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card h3{
+  color:#00e5ff;
+  margin-bottom:10px;
+}
+
+.card p{
+  color:#ddd;
+}
+
+.quiz{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(15px);
+  padding:40px;
+  border-radius:25px;
+  margin-top:50px;
+}
+
+.question{
+  margin-bottom:25px;
+}
+
+.question h3{
+  color:#00e5ff;
+  margin-bottom:15px;
+}
+
+.question label{
+  display:block;
+  padding:12px;
+  margin:8px 0;
+  background:rgba(255,255,255,.05);
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.question label:hover{
+  background:rgba(138,43,226,.4);
+  transform:translateX(5px);
+}
+
+input[type="radio"]{
+  accent-color:#00e5ff;
+}
+
+#resultado{
+  margin-top:25px;
+  text-align:center;
+  font-size:24px;
+  color:#00ffcc;
+  font-weight:bold;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  background:#05010d;
+  color:#aaa;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="hero">
+
+<h1>🩺 Enfermagem</h1>
+
+<p>
+A Enfermagem é uma profissão essencial para a promoção da saúde,
+prevenção de doenças e cuidado dos pacientes em hospitais,
+clínicas, postos de saúde e diversos ambientes de atendimento.
+</p>
+
+<button class="btn"
+onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+Fazer Quiz
+</button>
+
+</div>
+
+</header>
+
+<section>
+
+<h2 class="title">Áreas da Enfermagem</h2>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=800">
+<div class="card-content">
+<h3>🏥 Enfermagem Hospitalar</h3>
+<p>Atua diretamente no cuidado e recuperação dos pacientes em hospitais.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800">
+<div class="card-content">
+<h3>🚑 Urgência e Emergência</h3>
+<p>Trabalha em situações críticas que exigem rapidez e responsabilidade.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576765608866-5b51046452be?w=800">
+<div class="card-content">
+<h3>👶 Enfermagem Pediátrica</h3>
+<p>Cuida da saúde de crianças e adolescentes em diferentes fases da vida.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="quiz">
+
+<h2 class="title">Quiz Interativo</h2>
+
+<div class="quiz">
+
+<div class="question">
+<h3>1. Você gosta de cuidar e ajudar pessoas?</h3>
+<label><input type="radio" name="q1" value="1"> Sim</label>
+<label><input type="radio" name="q1" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>2. Você se interessa pela área da saúde?</h3>
+<label><input type="radio" name="q2" value="1"> Sim</label>
+<label><input type="radio" name="q2" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>3. Você consegue trabalhar com responsabilidade e atenção aos detalhes?</h3>
+<label><input type="radio" name="q3" value="1"> Sim</label>
+<label><input type="radio" name="q3" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>4. Você gostaria de fazer a diferença na vida das pessoas diariamente?</h3>
+<label><input type="radio" name="q4" value="1"> Sim</label>
+<label><input type="radio" name="q4" value="0"> Não</label>
+</div>
+
+<button class="btn" onclick="resultadoQuiz()">
+Ver Resultado
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 My Future Path • Enfermagem
+</footer>
+
+<script>
+
+function resultadoQuiz(){
+
+let total = 0;
+
+for(let i = 1; i <= 4; i++){
+
+let resposta =
+document.querySelector('input[name="q'+i+'"]:checked');
+
+if(resposta){
+total += Number(resposta.value);
+}
+
+}
+
+let resultado =
+document.getElementById("resultado");
+
+if(total >= 4){
+
+resultado.innerHTML =
+"🩺 Você possui um excelente perfil para a Enfermagem!";
+
+}
+
+else if(total >= 2){
+
+resultado.innerHTML =
+"💙 Você apresenta boas características para atuar na área da saúde!";
+
+}
+
+else{
+
+resultado.innerHTML =
+"✨ Talvez outra profissão combine mais com seus interesses.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```

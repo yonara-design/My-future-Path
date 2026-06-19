@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Future Path | UX/UI Designer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<a href="uxui.html">
+
+<button class="btn info">
+MyFuture Path
+</button>
+  
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#070816;
+  color:white;
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* FUNDO */
+
+.bg{
+  position:fixed;
+  inset:0;
+  background:
+  radial-gradient(circle at top left,#9333ea 0%,transparent 30%),
+  radial-gradient(circle at bottom right,#06b6d4 0%,transparent 30%);
+  opacity:0.22;
+  z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(14px);
+  background:rgba(7,8,22,0.82);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container{
+  width:90%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 0;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  font-size:28px;
+  color:#06b6d4;
+}
+
+.logo span{
+  color:#a855f7;
+}
+
+.menu{
+  display:flex;
+  gap:28px;
+}
+
+.menu a{
+  color:#d1d5db;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.menu a:hover{
+  color:#06b6d4;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:130px 8%;
+}
+
+.hero-text{
+  max-width:620px;
+}
+
+.badge{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:50px;
+  border:1px solid rgba(6,182,212,0.4);
+  background:rgba(6,182,212,0.08);
+  color:#67e8f9;
+  margin-bottom:25px;
+  font-size:14px;
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:74px;
+  line-height:1.05;
+  margin-bottom:25px;
+}
+
+.hero h1 span{
+  color:#06b6d4;
+}
+
+.hero p{
+  color:#b7bcc8;
+  font-size:18px;
+  line-height:1.8;
+  margin-bottom:35px;
+}
+
+.btn{
+  padding:16px 32px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#06b6d4,#9333ea);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px rgba(6,182,212,0.35);
+}
+
+.hero-card{
+  width:430px;
+  background:#111827;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hero-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.hero-info{
+  padding:24px;
+}
+
+.hero-info h3{
+  color:#67e8f9;
+  margin-bottom:10px;
+}
+
+.hero-info p{
+  color:#9ca3af;
+  line-height:1.7;
+}
+
+/* SECTION */
+
+section{
+  padding:100px 8%;
+}
+
+.section-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:44px;
+  margin-bottom:15px;
+}
+
+.section-title span{
+  color:#06b6d4;
+}
+
+.section-sub{
+  color:#9ca3af;
+  margin-bottom:45px;
+  line-height:1.7;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:24px;
+}
+
+.card{
+  background:#111827;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.4s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:#06b6d4;
+}
+
+.card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card h3{
+  margin-bottom:12px;
+}
+
+.card p{
+  color:#9ca3af;
+  line-height:1.6;
+}
+
+/* QUIZ */
+
+.quiz-box{
+  max-width:950px;
+  margin:auto;
+  background:#111827;
+  border-radius:28px;
+  padding:40px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.question{
+  margin-bottom:35px;
+}
+
+.question h3{
+  margin-bottom:15px;
+  color:#dbeafe;
+  font-size:18px;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.option{
+  padding:18px;
+  border-radius:14px;
+  background:#1f2937;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:0.3s;
+  color:#d1d5db;
+}
+
+.option:hover{
+  border-color:#06b6d4;
+  background:#172554;
+}
+
+.selected{
+  background:#0f172a !important;
+  border-color:#06b6d4 !important;
+  color:#67e8f9;
+}
+
+/* RESULTADO */
+
+#resultado{
+  margin-top:40px;
+  display:none;
+  padding:30px;
+  border-radius:20px;
+  background:#0f172a;
+  border:1px solid rgba(6,182,212,0.2);
+}
+
+#resultado h2{
+  color:#67e8f9;
+  margin-bottom:15px;
+}
+
+#resultado p{
+  color:#cbd5e1;
+  line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:#6b7280;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1000px){
+
+.hero{
+  flex-direction:column;
+  text-align:center;
+  gap:40px;
+}
+
+.hero h1{
+  font-size:54px;
+}
+
+.hero-card{
+  width:100%;
+  max-width:450px;
+}
+
+.options{
+  grid-template-columns:1fr;
+}
+
+.menu{
+  display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="nav-container">
+
+<div class="logo">
+UX<span>LAB</span>
+</div>
+
+<div class="menu">
+<a href="#">Início</a>
+<a href="#">UX/UI</a>
+<a href="#">Quiz</a>
+<a href="#">Carreira</a>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-text">
+
+<div class="badge">
+CARREIRA CRIATIVA & TECNOLÓGICA
+</div>
+
+<h1>
+Designer de <span>UX/UI</span>
+</h1>
+
+<p>
+Crie experiências digitais modernas, intuitivas e inovadoras através de design, tecnologia e comportamento humano.
+</p>
+
+<button class="btn"
+onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+Começar Quiz
+</button>
+
+</div>
+
+<div class="hero-card">
+
+<img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80">
+
+<div class="hero-info">
+
+<h3>Experiências digitais do futuro</h3>
+
+<p>
+UX/UI une criatividade, estratégia e tecnologia para criar interfaces incríveis.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ÁREAS -->
+
+<section>
+
+<h2 class="section-title">
+Áreas do <span>UX/UI</span>
+</h2>
+
+<p class="section-sub">
+Conheça algumas áreas importantes dentro do universo de UX Design e UI Design.
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+<h3>UI Design</h3>
+<p>
+Criação visual de interfaces modernas, aplicativos e sistemas digitais.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+<h3>UX Research</h3>
+<p>
+Pesquisa de comportamento do usuário e experiência digital.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+<h3>Prototipagem</h3>
+<p>
+Criação de wireframes, testes e experiências interativas.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80">
+
+<div class="card-content">
+<h3>Design Systems</h3>
+<p>
+Organização visual e padronização de produtos digitais.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+<h2 class="section-title">
+Quiz de <span>Perfil UX</span>
+</h2>
+
+<p class="section-sub">
+Descubra se você possui perfil para trabalhar com UX/UI Design.
+</p>
+
+<div class="quiz-box" id="quiz-box"></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button class="btn" onclick="resultado()">
+Ver Resultado
+</button>
+</div>
+
+<div id="resultado"></div>
+
+</section>
+
+<footer>
+My Future Path © UX/UI Designer
+</footer>
+
+<script>
+
+const perguntas = [
+
+{
+q:"O que mais te chama atenção em um aplicativo?",
+a1:"A experiência do usuário",
+a2:"A programação do sistema",
+v1:"ux",
+v2:"tech"
+},
+
+{
+q:"Você prefere:",
+a1:"Criar interfaces criativas",
+a2:"Resolver problemas lógicos",
+v1:"ui",
+v2:"tech"
+},
+
+{
+q:"Qual área parece mais interessante?",
+a1:"Pesquisa de usuários",
+a2:"Desenvolvimento de software",
+v1:"ux",
+v2:"tech"
+},
+
+{
+q:"Você gostaria de trabalhar com:",
+a1:"Design visual",
+a2:"Banco de dados",
+v1:"ui",
+v2:"tech"
+},
+
+{
+q:"Qual habilidade combina mais com você?",
+a1:"Criatividade",
+a2:"Análise lógica",
+v1:"ui",
+v2:"tech"
+},
+
+{
+q:"O que parece mais divertido?",
+a1:"Criar experiências digitais",
+a2:"Criar algoritmos",
+v1:"ux",
+v2:"tech"
+}
+
+];
+
+while(perguntas.length < 18){
+perguntas.push(...perguntas.slice(0,6));
+}
+
+perguntas.length = 18;
+
+const quizBox = document.getElementById("quiz-box");
+
+let html = "";
+
+perguntas.forEach((p,i)=>{
+
+html += `
+<div class="question">
+
+<h3>${i+1}. ${p.q}</h3>
+
+<div class="options">
+
+<div class="option"
+data-question="${i}"
+onclick="selectOption(this,'${p.v1}',${i})">
+
+${p.a1}
+
+</div>
+
+<div class="option"
+data-question="${i}"
+onclick="selectOption(this,'${p.v2}',${i})">
+
+${p.a2}
+
+</div>
+
+</div>
+
+</div>
+`;
+
+});
+
+quizBox.innerHTML = html;
+
+let respostas = {};
+
+function selectOption(el,valor,question){
+
+document.querySelectorAll(`[data-question="${question}"]`)
+.forEach(opt=>{
+opt.classList.remove("selected");
+});
+
+el.classList.add("selected");
+
+respostas[question] = valor;
+
+}
+
+function resultado(){
+
+let score = {
+ux:0,
+ui:0,
+tech:0
+};
+
+Object.values(respostas).forEach(v=>{
+score[v]++;
+});
+
+let best = Object.keys(score).reduce((a,b)=>
+score[a] > score[b] ? a : b
+);
+
+const perfis = {
+
+ux:{
+titulo:"UX Researcher 🧠",
+texto:"Seu perfil demonstra empatia, pensamento estratégico e interesse em comportamento do usuário."
+},
+
+ui:{
+titulo:"UI Designer 🎨",
+texto:"Você possui criatividade visual e interesse em criar interfaces modernas e experiências digitais."
+},
+
+tech:{
+titulo:"UX Engineer 💻",
+texto:"Seu perfil combina tecnologia, lógica e experiência digital."
+}
+
+};
+
+document.getElementById("resultado").style.display = "block";
+
+document.getElementById("resultado").innerHTML = `
+<h2>${perfis[best].titulo}</h2>
+<p>${perfis[best].texto}</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>

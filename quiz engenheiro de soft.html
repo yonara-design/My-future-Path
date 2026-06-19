@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Engenharia de Software | My Future Path</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:
+    linear-gradient(
+    135deg,
+    #060816,
+    #0d1329,
+    #171d38,
+    #1f2550
+    );
+
+    color:white;
+    overflow-x:hidden;
+}
+
+/* MENU */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:18px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:999;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#60a5fa;
+}
+
+.logo span{
+    color:white;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    transition:0.4s;
+}
+
+nav a:hover{
+    color:#60a5fa;
+}
+
+/* HERO */
+
+header{
+    height:100vh;
+
+    background:
+    linear-gradient(
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.9)
+    ),
+
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    max-width:900px;
+    animation:fade 1.5s ease;
+}
+
+.hero h1{
+    font-size:72px;
+    margin-bottom:20px;
+    color:#60a5fa;
+    text-shadow:0 0 25px #3b82f6;
+}
+
+.hero p{
+    font-size:22px;
+    line-height:1.8;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+/* BOTÃO */
+
+.btn{
+    padding:16px 35px;
+    border:none;
+    border-radius:40px;
+
+    background:
+    linear-gradient(
+    90deg,
+    #3b82f6,
+    #a855f7
+    );
+
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(59,130,246,0.5);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 35px #a855f7;
+}
+
+/* SEÇÕES */
+
+section{
+    padding:90px 10%;
+}
+
+.title{
+    font-size:45px;
+    margin-bottom:50px;
+    text-align:center;
+    color:#60a5fa;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.5s;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(96,165,250,0.6);
+}
+
+.card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card h3{
+    color:#a855f7;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#ddd;
+    line-height:1.7;
+}
+
+/* QUIZ */
+
+.quiz{
+    background:rgba(255,255,255,0.06);
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 0 20px rgba(59,130,246,0.4);
+}
+
+.question{
+    margin-bottom:35px;
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#60a5fa;
+}
+
+.question label{
+    display:block;
+    margin:12px 0;
+    cursor:pointer;
+    color:#ddd;
+    transition:0.3s;
+}
+
+.question label:hover{
+    color:#60a5fa;
+}
+
+/* RESULTADO */
+
+#resultado{
+    margin-top:40px;
+    display:none;
+    animation:fade 1s ease;
+}
+
+.resultado-box{
+    background:rgba(255,255,255,0.08);
+    border-radius:25px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.resultado-box img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.resultado-content{
+    padding:30px;
+}
+
+.resultado-content h2{
+    font-size:38px;
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+.resultado-content p{
+    color:#ddd;
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* VIDEO */
+
+.video{
+    margin-top:70px;
+    text-align:center;
+}
+
+.video iframe{
+    width:100%;
+    max-width:900px;
+    height:500px;
+    border:none;
+    border-radius:25px;
+    box-shadow:0 0 30px rgba(96,165,250,0.4);
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#07000f;
+    color:#60a5fa;
+    margin-top:70px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:50px;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    nav{
+        padding:18px 20px;
+    }
+
+    .video iframe{
+        height:300px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<nav>
+<a href="software.html">
+
+<button class="btn info">
+MyFuture Path
+</button>
+</div>
+
+<div>
+<a href="#">Início</a>
+<a href="#areas">Áreas</a>
+<a href="#quiz">Quiz</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<header>
+
+<div class="hero">
+
+<h1>Engenharia de Software</h1>
+
+<p>
+A Engenharia de Software estuda a criação de sistemas,
+aplicativos e plataformas digitais, combinando lógica,
+programação e inovação tecnológica.
+</p>
+
+<button class="btn"
+onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">
+
+Fazer Quiz
+
+</button>
+
+</div>
+
+</header>
+
+<!-- ÁREAS -->
+
+<section id="areas">
+
+<h2 class="title">Áreas da Engenharia de Software</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Desenvolvimento Web</h3>
+
+<p>
+Criação de sites, sistemas online e plataformas interativas.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Backend & Sistemas</h3>
+
+<p>
+Estrutura lógica, bancos de dados e funcionamento interno de aplicações.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Aplicativos Mobile</h3>
+
+<p>
+Desenvolvimento de apps para Android e iOS usados no dia a dia.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1523966211575-eb4a01e7dd51?q=80&w=1200&auto=format&fit=crop">
+
+<div class="card-content">
+
+<h3>Inteligência Artificial</h3>
+
+<p>
+Criação de sistemas inteligentes que aprendem e tomam decisões.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+<h2 class="title">Quiz Interativo</h2>
+
+<div class="quiz">
+
+<div class="question">
+<h3>1. Você gosta de tecnologia?</h3>
+
+<label><input type="radio" name="q1" value="1"> Sim</label>
+<label><input type="radio" name="q1" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>2. Você gosta de resolver problemas?</h3>
+
+<label><input type="radio" name="q2" value="1"> Sim</label>
+<label><input type="radio" name="q2" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>3. Você tem interesse em programação?</h3>
+
+<label><input type="radio" name="q3" value="1"> Sim</label>
+<label><input type="radio" name="q3" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>4. Você gosta de criar aplicativos ou sites?</h3>
+
+<label><input type="radio" name="q4" value="1"> Sim</label>
+<label><input type="radio" name="q4" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>5. Você se imagina trabalhando com computadores?</h3>
+
+<label><input type="radio" name="q5" value="1"> Sim</label>
+<label><input type="radio" name="q5" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>6. Você gosta de aprender coisas novas?</h3>
+
+<label><input type="radio" name="q6" value="1"> Sim</label>
+<label><input type="radio" name="q6" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>7. Você gosta de inovação e criatividade?</h3>
+
+<label><input type="radio" name="q7" value="1"> Sim</label>
+<label><input type="radio" name="q7" value="0"> Não</label>
+</div>
+
+<div class="question">
+<h3>8. Você gostaria de trabalhar criando tecnologias do futuro?</h3>
+
+<label><input type="radio" name="q8" value="1"> Sim</label>
+<label><input type="radio" name="q8" value="0"> Não</label>
+</div>
+
+<button class="btn" onclick="resultadoQuiz()">
+
+Ver Resultado
+
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 My Future Path • Engenharia de Software
+
+</footer>
+
+<!-- SCRIPT -->
+
+<script>
+
+function resultadoQuiz(){
+
+    let total = 0;
+
+    for(let i = 1; i <= 8; i++){
+
+        let resposta =
+        document.querySelector(
+        'input[name="q'+i+'"]:checked'
+        );
+
+        if(resposta){
+
+            total += Number(resposta.value);
+        }
+    }
+
+    let resultado =
+    document.getElementById("resultado");
+
+    resultado.style.display = "block";
+
+    if(total >= 7){
+
+        resultado.innerHTML = `
+
+        <div class="resultado-box">
+
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="resultado-content">
+
+        <h2>💻 Perfil Excelente para Engenharia de Software!</h2>
+
+        <p>
+        Você possui criatividade, lógica e paixão por tecnologia.
+        Seu perfil combina muito com a área de Engenharia de Software
+        e desenvolvimento de sistemas.
+        </p>
+
+        </div>
+
+        </div>
+        `;
+    }
+
+    else if(total >= 4){
+
+        resultado.innerHTML = `
+
+        <div class="resultado-box">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="resultado-content">
+
+        <h2>✨ Bom Potencial para Tecnologia</h2>
+
+        <p>
+        Você demonstra habilidades importantes para trabalhar
+        com programação e tecnologia. Continue estudando e evoluindo.
+        </p>
+
+        </div>
+
+        </div>
+        `;
+    }
+
+    else{
+
+        resultado.innerHTML = `
+
+        <div class="resultado-box">
+
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="resultado-content">
+
+        <h2>🌟 Continue Explorando</h2>
+
+        <p>
+        Talvez outras áreas combinem mais com você neste momento.
+        Continue explorando profissões até encontrar sua paixão.
+        </p>
+
+        </div>
+
+        </div>
+        `;
+    }
+
+    resultado.scrollIntoView({
+        behavior:'smooth'
+    });
+}
+
+</script>
+
+</body>
+</html>
