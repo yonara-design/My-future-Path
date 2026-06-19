@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Future Path | Carreira Inteligente</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#090511;
+  color:white;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Glow futurista */
+
+body::before{
+  content:'';
+  position:fixed;
+  width:500px;
+  height:500px;
+  background:#7b2fff;
+  filter:blur(180px);
+  opacity:0.15;
+  top:-100px;
+  left:-100px;
+  z-index:-1;
+}
+
+/* NAVBAR */
+
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:1000;
+  background:rgba(9,5,17,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.nav-container{
+  width:90%;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:700;
+  color:#b57cff;
+}
+
+.logo span{
+  color:#ffffff;
+}
+
+.menu{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+}
+
+.menu a{
+  color:#cfcfcf;
+  text-decoration:none;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.menu a:hover{
+  color:#b57cff;
+}
+
+/* HERO */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:120px 8%;
+  gap:50px;
+
+  background:
+  radial-gradient(circle at top left,#38115f 0%,transparent 30%),
+  radial-gradient(circle at bottom right,#4b1b7d 0%,transparent 30%),
+  #090511;
+}
+
+.hero-text{
+  max-width:600px;
+  width:100%;
+}
+
+.badge{
+  display:inline-block;
+  padding:10px 18px;
+  background:rgba(181,124,255,0.1);
+  border:1px solid rgba(181,124,255,0.4);
+  border-radius:50px;
+  color:#d7b7ff;
+  margin-bottom:25px;
+  font-size:14px;
+}
+
+.hero h1{
+  font-size:72px;
+  line-height:1.05;
+  margin-bottom:20px;
+}
+
+.hero h1 span{
+  color:#b57cff;
+}
+
+.hero p{
+  color:#bcbcbc;
+  line-height:1.7;
+  font-size:18px;
+  margin-bottom:30px;
+}
+
+/* BOTÃO */
+
+.btn{
+  position:relative;
+  overflow:hidden;
+
+  padding:16px 30px;
+  border:none;
+  border-radius:14px;
+
+  background:linear-gradient(135deg,#9c4dff,#7b2fff);
+
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:600;
+
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(156,77,255,0.4);
+}
+
+.btn::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+
+  background:linear-gradient(
+  90deg,
+  transparent,
+  rgba(255,255,255,0.2),
+  transparent
+  );
+
+  transition:0.6s;
+}
+
+.btn:hover::before{
+  left:100%;
+}
+
+/* HERO CARD */
+
+.hero-card{
+  width:420px;
+  background:#120a20;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hero-card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
+.hero-info{
+  padding:25px;
+}
+
+.hero-info h3{
+  color:#d8b4ff;
+  margin-bottom:10px;
+}
+
+.hero-info p{
+  color:#999;
+  line-height:1.6;
+}
+
+/* SEÇÕES */
+
+section{
+  padding:90px 8%;
+}
+
+.section-title{
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.section-title span{
+  color:#b57cff;
+}
+
+.section-sub{
+  color:#9e9e9e;
+  margin-bottom:45px;
+  line-height:1.6;
+}
+
+/* GRID */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:22px;
+}
+
+/* CARDS */
+
+.card{
+  background:#120a20;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.05);
+  transition:0.4s;
+  animation:fadeUp 0.8s ease;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:#7b2fff;
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:18px;
+}
+
+.card h3{
+  margin-bottom:10px;
+  color:#ffffff;
+}
+
+.card p{
+  color:#9c9c9c;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* QUIZ */
+
+.quiz-container{
+  max-width:950px;
+  margin:auto;
+}
+
+.quiz-box{
+  background:#120a20;
+  border-radius:24px;
+  padding:35px;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.question{
+  margin-bottom:30px;
+}
+
+.question h3{
+  margin-bottom:15px;
+  font-size:18px;
+  color:#e8d9ff;
+}
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+
+.option{
+  background:#1b1030;
+  padding:16px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:0.3s;
+  border:1px solid transparent;
+  color:#d0d0d0;
+}
+
+.option:hover{
+  border-color:#9c4dff;
+  background:#24123d;
+  transform:translateY(-3px);
+  box-shadow:0 10px 20px rgba(123,47,255,0.25);
+}
+
+.selected{
+  background:#7b2fff !important;
+  border-color:#b57cff !important;
+  color:white;
+}
+
+#resultado{
+  margin-top:35px;
+  display:none;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:40px;
+  color:#777;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes fadeUp{
+
+from{
+  opacity:0;
+  transform:translateY(30px);
+}
+
+to{
+  opacity:1;
+  transform:translateY(0);
+}
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1000px){
+
+.hero{
+  flex-direction:column;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:52px;
+}
+
+.hero-card{
+  width:100%;
+  max-width:450px;
+}
+
+.options{
+  grid-template-columns:1fr;
+}
+
+.menu{
+  gap:12px;
+  justify-content:center;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero h1{
+  font-size:42px;
+}
+
+.section-title{
+  font-size:34px;
+}
+
+.btn{
+  width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="nav-container">
+
+<h1 class="logo">
+My <span>Future</span> Path
+</h1>
+
+<div class="menu">
+<a href="#">Início</a>
+<a href="#">Carreiras</a>
+<a href="#quiz">Quiz</a>
+<a href="#">Tecnologia</a>
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="hero-text">
+
+<div class="badge">
+PLATAFORMA DE ORIENTAÇÃO PROFISSIONAL
+</div>
+
+<h1>
+Descubra a carreira do <span>seu futuro</span>
+</h1>
+
+<p>
+Explore profissões inovadoras, áreas criativas, tecnologia, saúde e ciência através de uma experiência moderna inspirada em plataformas educacionais do futuro.
+</p>
+
+<button class="btn" onclick="document.getElementById('quiz').scrollIntoView()">
+Começar análise
+</button>
+
+</div>
+
+<div class="hero-card">
+
+<img
+src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
+alt="Equipe trabalhando com tecnologia">
+
+<div class="hero-info">
+<h3>Carreira de sistemas inteligentes</h3>
+
+<p>
+Uma experiência interativa baseada em perfis profissionais, habilidades e interesses.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARREIRAS -->
+
+<section>
+
+<h2 class="section-title">
+Áreas do <span>Futuro</span>
+</h2>
+
+<p class="section-sub">
+Explore profissões conectadas à inovação, criatividade, tecnologia e impacto social.
+</p>
+
+<div class="grid">
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+alt="Área da saúde">
+
+<div class="card-content">
+<h3>Clínico</h3>
+<p>Atendimento médico, cuidado humano e saúde.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1200&q=80"
+alt="UX UI Design">
+
+<div class="card-content">
+<h3>UX/UI Design</h3>
+<p>Experiência digital, interfaces e inovação visual.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+alt="Ciência de dados">
+
+<div class="card-content">
+<h3>Ciência de Dados</h3>
+<p>Análise inteligente e inteligência artificial.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1517263904808-5dc91e3e7044?auto=format&fit=crop&w=1200&q=80"
+alt="Bombeiro em ação">
+
+<div class="card-content">
+<h3>Bombeiro</h3>
+<p>Resgate, emergência e proteção da sociedade.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80"
+alt="Produção audiovisual">
+
+<div class="card-content">
+<h3>Audiovisual</h3>
+<p>Produção criativa, cinema e mídia digital.</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=1200&q=80"
+alt="Biotecnologia">
+
+<div class="card-content">
+<h3>Biotecnologia</h3>
+<p>Pesquisa científica, genética e inovação biológica.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+
+<div class="quiz-container">
+
+<h2 class="section-title">
+Análise de <span>Perfil</span>
+</h2>
+
+<p class="section-sub">
+Responda as perguntas e descubra a área profissional mais compatível com você.
+</p>
+
+<div class="quiz-box" id="quiz-box"></div>
+
+<br>
+
+<button class="btn" onclick="resultado()">
+Finalizar análise
+</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+My Future Path © Plataforma de orientação profissional
+</footer>
+
+<script>
+
+const perguntas = [
+
+{
+q:"Qual atividade você prefere?",
+a1:"Criar soluções tecnológicas",
+a2:"Criar projetos visuais",
+v1:"tech",
+v2:"creative"
+},
+
+{
+q:"Qual ambiente mais combina com você?",
+a1:"Laboratórios e pesquisa",
+a2:"Hospitais e emergência",
+v1:"science",
+v2:"health"
+},
+
+{
+q:"O que mais chama sua atenção?",
+a1:"Inteligência Artificial",
+a2:"Cinema e produção visual",
+v1:"tech",
+v2:"creative"
+},
+
+{
+q:"Você se identifica mais com:",
+a1:"Análise lógica",
+a2:"Comunicação humana",
+v1:"tech",
+v2:"health"
+},
+
+{
+q:"Qual dessas áreas parece mais interessante?",
+a1:"Genética e biotecnologia",
+a2:"Design e experiência digital",
+v1:"science",
+v2:"creative"
+},
+
+{
+q:"Você prefere trabalhar:",
+a1:"Com tecnologia avançada",
+a2:"Com pessoas e sociedade",
+v1:"tech",
+v2:"health"
+}
+
+];
+
+const quizBox = document.getElementById("quiz-box");
+
+let html = "";
+
+perguntas.forEach((p,i)=>{
+
+html += `
+
+<div class="question">
+
+<h3>${i+1}. ${p.q}</h3>
+
+<div class="options">
+
+<div 
+class="option"
+data-question="${i}"
+onclick="selectOption(this,'${p.v1}',${i})">
+
+${p.a1}
+
+</div>
+
+<div 
+class="option"
+data-question="${i}"
+onclick="selectOption(this,'${p.v2}',${i})">
+
+${p.a2}
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+quizBox.innerHTML = html;
+
+let respostas = {};
+
+function selectOption(el,valor,question){
+
+document.querySelectorAll(`[data-question="${question}"]`).forEach(opt=>{
+
+opt.classList.remove("selected");
+
+});
+
+el.classList.add("selected");
+
+respostas[question] = valor;
+
+}
+
+function resultado(){
+
+if(Object.keys(respostas).length < perguntas.length){
+
+alert("Responda todas as perguntas antes de finalizar.");
+
+return;
+
+}
+
+let score = {
+
+tech:0,
+creative:0,
+science:0,
+health:0
+
+};
+
+Object.values(respostas).forEach(v=>{
+
+score[v]++;
+
+});
+
+let best = Object.keys(score).reduce((a,b)=>
+
+score[a] > score[b] ? a : b
+
+);
+
+const perfis = {
+
+tech:{
+titulo:"Tecnologia & IA 💻",
+texto:"Você possui um perfil inovador, lógico e estratégico.",
+imagem:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+},
+
+creative:{
+titulo:"Design & Audiovisual 🎬",
+texto:"Você possui criatividade elevada e pensamento visual.",
+imagem:"https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80"
+},
+
+science:{
+titulo:"Ciência & Biotecnologia 🧬",
+texto:"Você possui perfil científico e investigativo.",
+imagem:"https://images.unsplash.com/photo-1532187643603-ba119ca4109e?auto=format&fit=crop&w=1200&q=80"
+},
+
+health:{
+titulo:"Saúde & Emergência 🩺",
+texto:"Você demonstra empatia e vontade de ajudar pessoas.",
+imagem:"https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80"
+}
+
+};
+
+document.getElementById("resultado").style.display = "block";
+
+document.getElementById("resultado").innerHTML = `
+
+<div style="
+background:#120a20;
+border:1px solid rgba(255,255,255,0.06);
+border-radius:24px;
+overflow:hidden;
+margin-top:30px;
+">
+
+<img 
+src="${perfis[best].imagem}" 
+style="width:100%;height:260px;object-fit:cover;"
+alt="Resultado do perfil">
+
+<div style="padding:30px;">
+
+<h2 style="
+font-size:34px;
+margin-bottom:15px;
+color:#d8b4ff;
+">
+
+${perfis[best].titulo}
+
+</h2>
+
+<p style="
+color:#c4c4c4;
+line-height:1.8;
+font-size:16px;
+">
+
+${perfis[best].texto}
+
+</p>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
